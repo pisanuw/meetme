@@ -6,6 +6,7 @@ import {
   normalizeAvailabilityResponse,
   applyWindowsToSlots,
   collectWindowsFromSlots,
+  cellColor,
 } from "/static/ui-utils.mjs";
 
 const weekdayOptions = [
@@ -139,7 +140,7 @@ function updateSelectionSummary() {
 function paintCell(cell) {
   const selected = selectedSlots.has(cell.dataset.key);
   cell.classList.remove("mine-selected");
-  cell.style.background = selected ? "#bbdefb" : "#f5f5f5";
+  cell.style.background = cellColor(selected ? "#bbdefb" : "#f5f5f5");
   if (selected) cell.classList.add("mine-selected");
 }
 

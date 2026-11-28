@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script src="/static/hw-theme-init.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meeting – MeetMe</title>
     <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/hw-theme.js"></script>
   </head>
   <body>
     <nav class="navbar">
@@ -12,6 +14,7 @@
         <a href="/dashboard.html" class="nav-brand">
           <span class="brand-icon">&#x27F3;</span> MeetMe
         </a>
+        <hw-theme-toggle></hw-theme-toggle>
         <div class="nav-links" id="nav-anon" hidden>
           <a href="/login.html" class="nav-link">Sign in</a>
         </div>

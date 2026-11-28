@@ -7,7 +7,12 @@
  * All mutable page state is declared here so it is easy to identify what
  * constitutes "page state" and avoid hidden coupling between functions.
  */
-import { heatColor as _heatColor, convertSlotTime, fmtTime12h } from "/static/ui-utils.mjs";
+import {
+  heatColor as _heatColor,
+  cellColor,
+  convertSlotTime,
+  fmtTime12h,
+} from "/static/ui-utils.mjs";
 
 /** Loaded meeting data and local availability set. */
 let M = null;
@@ -798,13 +803,9 @@ function paintCell(cell) {
 
   if (currentView === "mine") {
     const isBusy = busySlots.has(key);
-    cell.style.background = isBusy
-      ? isMine
-        ? "#90caf9"
-        : "#ffcdd2"
-      : isMine
-        ? "#bbdefb"
-        : "#f5f5f5";
+    cell.style.background = cellColor(
+      isBusy ? (isMine ? "#90caf9" : "#ffcdd2") : isMine ? "#bbdefb" : "#f5f5f5"
+    );
     if (isMine) cell.classList.add("mine-selected");
     cell.dataset.tip = isBusy
       ? isMine
@@ -814,14 +815,16 @@ function paintCell(cell) {
         ? "You are available"
         : "Click to mark available";
   } else if (currentView === "heatmap") {
-    cell.style.background = heatColor(count);
+    cell.style.background = cellColor(heatColor(count));
     if (isMine) cell.classList.add("mine-selected");
     cell.dataset.tip = count > 0 ? `${count}/${M.totalInvited} available` : "No one available";
   } else if (currentView === "person") {
     const p = M.participants[currentPerson];
     const pSlots = new Set(p ? p.slots : []);
     const isp = pSlots.has(key);
-    cell.style.background = isp ? "#fff3e0" : count > 0 ? heatColor(count * 0.3) : "#f5f5f5";
+    cell.style.background = cellColor(
+      isp ? "#fff3e0" : count > 0 ? heatColor(count * 0.3) : "#f5f5f5"
+    );
     if (isp) cell.classList.add("person-highlighted");
     cell.dataset.tip = isp ? `${p.name} is available` : "";
   }

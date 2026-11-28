@@ -213,6 +213,32 @@ export function heatColor(count, totalParticipants) {
   return "#2e7d32";
 }
 
+/**
+ * The theme's colour for an availability grid cell: the light colour as a CSS custom property
+ * (style.css defines each for light and dark mode), so a painted cell follows the light and dark
+ * mode switch without being painted again. A colour with no property is returned as it is.
+ *
+ * @param {string} hex - a cell colour from heatColor or the grid's own palette
+ * @returns {string} CSS colour value
+ */
+export function cellColor(hex) {
+  const name = CELL_COLOURS[String(hex).toLowerCase()];
+  return name ? `var(${name})` : hex;
+}
+
+const CELL_COLOURS = Object.freeze({
+  "#f5f5f5": "--cell-empty",
+  "#e8f5e9": "--heat-1",
+  "#c8e6c9": "--heat-2",
+  "#81c784": "--heat-3",
+  "#4caf50": "--heat-4",
+  "#2e7d32": "--heat-5",
+  "#bbdefb": "--cell-mine",
+  "#90caf9": "--cell-mine-busy",
+  "#ffcdd2": "--cell-busy",
+  "#fff3e0": "--cell-person",
+});
+
 // ── Timezone conversion ─────────────────────────────────────────────────────
 
 /**

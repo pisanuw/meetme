@@ -9,6 +9,9 @@ export default [
       ".netlify/**",
       "netlify/functions/.netlify/**",
       "netlify/.netlify/**",
+      // HintWise light and dark mode switch: the platform files, byte for byte.
+      "public/static/hw-theme.js",
+      "public/static/hw-theme-init.js",
     ],
   },
   js.configs.recommended,

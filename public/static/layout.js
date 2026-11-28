@@ -3,6 +3,7 @@ function renderSharedNav() {
     nav.innerHTML = `
       <div class="nav-inner">
         <a href="/dashboard.html" class="nav-brand"><span class="brand-icon">&#x27F3;</span> MeetMe</a>
+        <hw-theme-toggle></hw-theme-toggle>
         <div class="nav-links" id="nav-auth" hidden>
           <a href="/create-meeting.html" class="btn btn-sm btn-outline-white">+ New Meeting</a>
           <a href="/booking-setup.html" class="btn btn-sm btn-outline-white" id="booking-setup-link">+ New Booking</a>

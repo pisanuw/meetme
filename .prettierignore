@@ -1,3 +1,7 @@
 node_modules
 .netlify
 netlify/.netlify
+
+# HintWise light and dark mode switch: the platform files, byte for byte (test/theme.test.mjs pins them)
+public/static/hw-theme.js
+public/static/hw-theme-init.js

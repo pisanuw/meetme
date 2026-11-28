@@ -40,10 +40,266 @@
   --gray-900: #212121;
   --text: #1a1a2e;
   --text-muted: #6b7280;
+  /* Links in running text: told apart by colour in light, by an underline in dark, where the
+     link and the text are both pale. */
+  --text-link-line: none;
   --border: #e0e0e0;
   --radius: 10px;
   --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Surfaces and text on fills (added with the light and dark mode switch). */
+  color-scheme: light;
+  --page-bg: #f0f2f7;
+  --surface: #ffffff;
+  --surface-2: #f8f9fa;
+  --surface-3: #f9fafb;
+  --on-fill: #ffffff;
+  /* The colours that are both a fill (white text on it) and a text colour have a text token. */
+  --navy-ink: #1a237e;
+  --blue-ink: #1976d2;
+  --blue-hover: #1565c0;
+  --red-ink: #f44336;
+  --red-hover: #c62828;
+  --green-ink: #2e7d32;
+  --primary: #1a73e8;
+  --danger: #c0392b;
+  /* A text field's edge: 3:1 against the card and the page (--border is for dividers). */
+  --field-border: #7f8693;
+  /* Messages and badges: a wash, its text and its edge. */
+  --ok-bg: #e8f5e9;
+  --ok-ink: #2e7d32;
+  --ok-line: #c8e6c9;
+  --ok-bg-2: #f0fdf4;
+  --ok-line-2: #bbf7d0;
+  --ok-ink-2: #166534;
+  --ok-ink-3: #14532d;
+  --ok-ink-4: #1b5e20;
+  --ok-bg-3: #fafffe;
+  --err-bg: #ffebee;
+  --err-ink: #c62828;
+  --err-ink-2: #b71c1c;
+  --err-line: #ffcdd2;
+  --info-bg: #e3f2fd;
+  --info-ink: #1565c0;
+  --info-line: #bbdefb;
+  --warn-bg: #fff8e1;
+  --warn-bg-2: #fffde7;
+  --warn-ink: #f57f17;
+  --warn-line: #ffe082;
+  --violet: #7c3aed;
+  --violet-ink: #7c3aed;
+  --amber-ink: #b45309;
+  --red-ink-2: #b91c1c;
+  /* The availability grid (static/meeting.js, static/booking-availability.js and
+     cellColor in static/ui-utils.mjs): empty, the heatmap's five steps, your own slots. */
+  --cell-empty: #f5f5f5;
+  --heat-1: #e8f5e9;
+  --heat-2: #c8e6c9;
+  --heat-3: #81c784;
+  --heat-4: #4caf50;
+  --heat-5: #2e7d32;
+  --cell-mine: #bbdefb;
+  --cell-mine-busy: #90caf9;
+  --cell-busy: #ffcdd2;
+  --cell-person: #fff3e0;
+  --legend-1: #edfaed;
+  --legend-2: #a5d6a7;
+  --legend-3: #4caf50;
+  --legend-4: #1b5e20;
+}
+
+/* Dark: chosen with the light and dark mode switch (data-theme="dark" on <html>, set before the
+   first paint by /static/hw-theme-init.js), or the device setting when no choice is stored or
+   scripts do not run. The two blocks hold the same values; both are for screens only, so paper
+   always takes the light set. The navbar keeps its navy in both. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --blue: #1565c0;
+    --blue-light: #10263f;
+    --green0: #12301a;
+    --green1: #2e5e33;
+    --green-dark: #a5d6a7;
+    --red: #c62828;
+    --gray-50: #1a1f2b;
+    --gray-100: #1f2533;
+    --gray-200: #2a3140;
+    --gray-300: #3a4252;
+    --gray-500: #8a93a3;
+    --gray-700: #b0b7c3;
+    --gray-900: #e8eaf0;
+    --text: #e6e8ef;
+    --text-muted: #a3aab8;
+    --text-link-line: underline;
+    --border: #343c4c;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --page-bg: #0f1420;
+    --surface: #171c28;
+    --surface-2: #1d2331;
+    --surface-3: #1d2331;
+    --navy-ink: #9fa8da;
+    --blue-ink: #90caf9;
+    --blue-hover: #1976d2;
+    --red-ink: #ef9a9a;
+    --red-hover: #b71c1c;
+    --green-ink: #81c784;
+    --primary: #8ab4f8;
+    --danger: #ef9a9a;
+    --field-border: #737c8e;
+    --ok-bg: #12301a;
+    --ok-ink: #81c784;
+    --ok-line: #2e5e33;
+    --ok-bg-2: #12301a;
+    --ok-line-2: #2e5e33;
+    --ok-ink-2: #86efac;
+    --ok-ink-3: #a7f3d0;
+    --ok-ink-4: #a5d6a7;
+    --ok-bg-3: #152a1c;
+    --err-bg: #3a1518;
+    --err-ink: #ef9a9a;
+    --err-ink-2: #ef9a9a;
+    --err-line: #6b2a2e;
+    --info-bg: #10263f;
+    --info-ink: #90caf9;
+    --info-line: #1f4b78;
+    --warn-bg: #33280f;
+    --warn-bg-2: #2e2810;
+    --warn-ink: #ffcc80;
+    --warn-line: #6b5420;
+    --violet-ink: #c4b5fd;
+    --amber-ink: #fbbf24;
+    --red-ink-2: #fca5a5;
+    --cell-empty: #232a38;
+    --heat-1: #1b3a22;
+    --heat-2: #245c2c;
+    --heat-3: #2f7d37;
+    --heat-4: #43a047;
+    --heat-5: #81c784;
+    --cell-mine: #1f4b78;
+    --cell-mine-busy: #2c5d9a;
+    --cell-busy: #5a2328;
+    --cell-person: #4a3510;
+    --legend-1: #1b3a22;
+    --legend-2: #245c2c;
+    --legend-3: #43a047;
+    --legend-4: #81c784;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --blue: #1565c0;
+    --blue-light: #10263f;
+    --green0: #12301a;
+    --green1: #2e5e33;
+    --green-dark: #a5d6a7;
+    --red: #c62828;
+    --gray-50: #1a1f2b;
+    --gray-100: #1f2533;
+    --gray-200: #2a3140;
+    --gray-300: #3a4252;
+    --gray-500: #8a93a3;
+    --gray-700: #b0b7c3;
+    --gray-900: #e8eaf0;
+    --text: #e6e8ef;
+    --text-muted: #a3aab8;
+    --text-link-line: underline;
+    --border: #343c4c;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --page-bg: #0f1420;
+    --surface: #171c28;
+    --surface-2: #1d2331;
+    --surface-3: #1d2331;
+    --navy-ink: #9fa8da;
+    --blue-ink: #90caf9;
+    --blue-hover: #1976d2;
+    --red-ink: #ef9a9a;
+    --red-hover: #b71c1c;
+    --green-ink: #81c784;
+    --primary: #8ab4f8;
+    --danger: #ef9a9a;
+    --field-border: #737c8e;
+    --ok-bg: #12301a;
+    --ok-ink: #81c784;
+    --ok-line: #2e5e33;
+    --ok-bg-2: #12301a;
+    --ok-line-2: #2e5e33;
+    --ok-ink-2: #86efac;
+    --ok-ink-3: #a7f3d0;
+    --ok-ink-4: #a5d6a7;
+    --ok-bg-3: #152a1c;
+    --err-bg: #3a1518;
+    --err-ink: #ef9a9a;
+    --err-ink-2: #ef9a9a;
+    --err-line: #6b2a2e;
+    --info-bg: #10263f;
+    --info-ink: #90caf9;
+    --info-line: #1f4b78;
+    --warn-bg: #33280f;
+    --warn-bg-2: #2e2810;
+    --warn-ink: #ffcc80;
+    --warn-line: #6b5420;
+    --violet-ink: #c4b5fd;
+    --amber-ink: #fbbf24;
+    --red-ink-2: #fca5a5;
+    --cell-empty: #232a38;
+    --heat-1: #1b3a22;
+    --heat-2: #245c2c;
+    --heat-3: #2f7d37;
+    --heat-4: #43a047;
+    --heat-5: #81c784;
+    --cell-mine: #1f4b78;
+    --cell-mine-busy: #2c5d9a;
+    --cell-busy: #5a2328;
+    --cell-person: #4a3510;
+    --legend-1: #1b3a22;
+    --legend-2: #245c2c;
+    --legend-3: #43a047;
+    --legend-4: #81c784;
+  }
+}
+
+/* The light and dark mode switch (static/hw-theme.js draws the round button): its 44px place is
+   kept before the script runs, at the right of the navbar before the account links, and it is
+   left off paper. */
+.nav-inner hw-theme-toggle:not([hidden]) {
+  display: inline-flex;
+  flex: none;
+  width: var(--hw-theme-toggle-size, 44px);
+  height: var(--hw-theme-toggle-size, 44px);
+  margin-left: auto;
+}
+.nav-inner hw-theme-toggle ~ .nav-links {
+  margin-left: 16px;
+}
+/* On a narrow phone the account links take a second row at the right when they no longer fit
+   beside the brand and the switch (and wrap again at 320px), instead of running off the
+   screen. */
+@media (max-width: 480px) {
+  .navbar .nav-inner {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    height: auto;
+    min-height: 56px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    row-gap: 6px;
+  }
+  .navbar .nav-inner hw-theme-toggle ~ .nav-links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 6px;
+    margin-left: 0;
+  }
+}
+@media print {
+  hw-theme-toggle {
+    display: none !important;
+  }
 }
 
 html {
@@ -53,18 +309,23 @@ html {
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--text);
-  background: #f0f2f7;
+  background: var(--page-bg);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
 a {
-  color: var(--blue);
+  color: var(--blue-ink);
   text-decoration: none;
 }
 a:hover {
   text-decoration: underline;
+}
+main p a:not(.btn, :hover),
+main li a:not(.btn, :hover),
+main .answer a:not(.btn, :hover) {
+  text-decoration-line: var(--text-link-line);
 }
 
 /* ────────────────────────────────────────────
@@ -72,7 +333,7 @@ a:hover {
 ──────────────────────────────────────────── */
 .navbar {
   background: var(--navy);
-  color: white;
+  color: var(--on-fill);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   position: sticky;
   top: 0;
@@ -90,7 +351,7 @@ a:hover {
 .nav-brand {
   font-size: 1.3rem;
   font-weight: 700;
-  color: white;
+  color: var(--on-fill);
   letter-spacing: -0.5px;
 }
 .nav-brand:hover {
@@ -115,7 +376,7 @@ a:hover {
   font-size: 0.875rem;
 }
 .nav-link:hover {
-  color: white;
+  color: var(--on-fill);
   text-decoration: none;
 }
 
@@ -155,7 +416,7 @@ a:hover {
   right: 0;
   top: calc(100% + 8px);
   width: 220px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--gray-200);
   border-radius: 10px;
   box-shadow: var(--shadow-lg);
@@ -178,15 +439,15 @@ a:hover {
   text-decoration: none;
 }
 .nav-dropdown-item-admin {
-  color: #7c3aed;
+  color: var(--violet-ink);
   font-weight: 600;
 }
 .nav-dropdown-item-warning {
-  color: #b45309;
+  color: var(--amber-ink);
   font-weight: 600;
 }
 .nav-dropdown-item-danger {
-  color: #b91c1c;
+  color: var(--red-ink-2);
   font-weight: 600;
 }
 .nav-dropdown-divider {
@@ -213,24 +474,24 @@ a:hover {
   font-size: 0.9rem;
 }
 .flash-success {
-  background: #e8f5e9;
-  color: #2e7d32;
-  border: 1px solid #c8e6c9;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+  border: 1px solid var(--ok-line);
 }
 .flash-danger {
-  background: #ffebee;
-  color: #c62828;
-  border: 1px solid #ffcdd2;
+  background: var(--err-bg);
+  color: var(--err-ink);
+  border: 1px solid var(--err-line);
 }
 .flash-info {
-  background: #e3f2fd;
-  color: #1565c0;
-  border: 1px solid #bbdefb;
+  background: var(--info-bg);
+  color: var(--info-ink);
+  border: 1px solid var(--info-line);
 }
 .flash-warning {
-  background: #fff8e1;
-  color: #f57f17;
-  border: 1px solid #ffe082;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid var(--warn-line);
 }
 .flash-close {
   background: none;
@@ -285,21 +546,21 @@ a:hover {
 }
 .btn-primary {
   background: var(--blue);
-  color: white;
+  color: var(--on-fill);
 }
 .btn-primary:hover {
-  background: #1565c0;
-  color: white;
+  background: var(--blue-hover);
+  color: var(--on-fill);
 }
 .btn-danger {
   background: var(--red);
-  color: white;
+  color: var(--on-fill);
 }
 .btn-danger:hover {
-  background: #c62828;
+  background: var(--red-hover);
 }
 .btn-ghost {
-  background: white;
+  background: var(--surface);
   color: var(--text);
   border: 1.5px solid var(--border);
 }
@@ -308,12 +569,12 @@ a:hover {
 }
 .btn-outline-white {
   background: transparent;
-  color: white;
+  color: var(--on-fill);
   border: 1.5px solid rgba(255, 255, 255, 0.6);
 }
 .btn-outline-white:hover {
   background: rgba(255, 255, 255, 0.15);
-  color: white;
+  color: var(--on-fill);
 }
 .btn-sm {
   padding: 6px 12px;
@@ -339,13 +600,13 @@ a:hover {
 .form-control {
   width: 100%;
   padding: 10px 12px;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--field-border);
   border-radius: 8px;
   font-size: 0.9rem;
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
-  background: white;
+  background: var(--surface);
   color: var(--text);
   font-family: inherit;
 }
@@ -372,7 +633,7 @@ a:hover {
   margin-top: 24px;
 }
 .required {
-  color: var(--red);
+  color: var(--red-ink);
 }
 .text-muted {
   color: var(--text-muted);
@@ -621,7 +882,7 @@ a:hover {
 
 .profile-calendar-title {
   font-size: 0.875rem;
-  color: var(--green4);
+  color: var(--green-ink);
 }
 
 .profile-calendar-note {
@@ -783,7 +1044,7 @@ a:hover {
 }
 
 .bookings-toolbar-feedback.error {
-  color: var(--red);
+  color: var(--red-ink);
 }
 
 .bookings-toolbar-reminder-list {
@@ -869,8 +1130,8 @@ a:hover {
 }
 
 .email-sent-next-steps {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: var(--ok-bg-2);
+  border: 1px solid var(--ok-line-2);
   border-radius: 10px;
   padding: 16px 20px;
   margin: 16px 0;
@@ -881,14 +1142,14 @@ a:hover {
   margin: 0 0 8px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #166534;
+  color: var(--ok-ink-2);
 }
 
 .email-sent-next-list {
   margin: 0;
   padding-left: 18px;
   font-size: 0.875rem;
-  color: #14532d;
+  color: var(--ok-ink-3);
   line-height: 1.8;
 }
 
@@ -934,7 +1195,7 @@ a:hover {
 .pref-page-card {
   width: 100%;
   max-width: 560px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
   padding: 28px;
@@ -951,7 +1212,7 @@ a:hover {
 }
 
 .pref-page-muted {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 0.92rem;
 }
 
@@ -978,7 +1239,7 @@ a:hover {
   min-height: calc(100vh - 180px);
 }
 .auth-card {
-  background: white;
+  background: var(--surface);
   border-radius: 16px;
   padding: 40px;
   width: 100%;
@@ -991,7 +1252,7 @@ a:hover {
 }
 .auth-logo {
   font-size: 3rem;
-  color: var(--navy);
+  color: var(--navy-ink);
   margin-bottom: 12px;
 }
 .auth-header h1 {
@@ -1024,7 +1285,7 @@ a:hover {
 }
 .auth-divider span {
   position: relative;
-  background: white;
+  background: var(--surface);
   padding: 0 10px;
 }
 .auth-footer {
@@ -1062,7 +1323,7 @@ a:hover {
   margin-bottom: 16px;
   padding-bottom: 8px;
   border-bottom: 2px solid var(--border);
-  color: var(--navy);
+  color: var(--navy-ink);
 }
 .meeting-grid {
   display: grid;
@@ -1070,7 +1331,7 @@ a:hover {
   gap: 16px;
 }
 .meeting-card {
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
@@ -1081,8 +1342,8 @@ a:hover {
   box-shadow: var(--shadow-lg);
 }
 .meeting-card.finalized {
-  border-color: #c8e6c9;
-  background: #fafffe;
+  border-color: var(--ok-line);
+  background: var(--ok-bg-3);
 }
 .meeting-card-top {
   display: flex;
@@ -1100,7 +1361,7 @@ a:hover {
   color: var(--text);
 }
 .meeting-title a:hover {
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .meeting-meta {
   font-size: 0.8rem;
@@ -1126,8 +1387,8 @@ a:hover {
   border-top: 1px solid var(--border);
 }
 .finalized-info {
-  background: #e8f5e9;
-  color: #2e7d32;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
   padding: 8px 12px;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -1137,7 +1398,7 @@ a:hover {
   text-align: center;
   padding: 48px 24px;
   color: var(--text-muted);
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
   border: 2px dashed var(--border);
 }
@@ -1161,16 +1422,16 @@ a:hover {
   white-space: nowrap;
 }
 .badge-green {
-  background: #e8f5e9;
-  color: #2e7d32;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
 }
 .badge-blue {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: var(--info-bg);
+  color: var(--info-ink);
 }
 .badge-orange {
-  background: #fff8e1;
-  color: #f57f17;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 .badge-gray {
   background: var(--gray-200);
@@ -1183,7 +1444,7 @@ a:hover {
   border-radius: 20px;
   font-size: 0.78rem;
   background: var(--blue-light);
-  color: var(--blue);
+  color: var(--blue-ink);
   font-weight: 500;
 }
 .date-chip.muted {
@@ -1195,12 +1456,12 @@ a:hover {
   border: none;
 }
 .date-chip.removable:hover {
-  background: #ffebee;
-  color: var(--red);
+  background: var(--err-bg);
+  color: var(--red-ink);
 }
 .date-chip.active {
   background: var(--blue);
-  color: white;
+  color: var(--on-fill);
 }
 
 /* ────────────────────────────────────────────
@@ -1212,7 +1473,7 @@ a:hover {
   padding: 8px 0 40px;
 }
 .form-card {
-  background: white;
+  background: var(--surface);
   border-radius: 16px;
   padding: 36px 40px;
   width: 100%;
@@ -1247,14 +1508,14 @@ a:hover {
   font-size: 0.875rem;
   font-weight: 500;
   transition: all 0.15s;
-  background: white;
+  background: var(--surface);
 }
 .type-option input[type="radio"] {
   display: none;
 }
 .type-option.active {
   background: var(--navy);
-  color: white;
+  color: var(--on-fill);
 }
 .type-option:not(.active):hover {
   background: var(--gray-100);
@@ -1269,7 +1530,7 @@ a:hover {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  background: white;
+  background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
   padding: 12px;
@@ -1324,7 +1585,7 @@ a:hover {
 }
 .cal-day.selected {
   background: var(--blue);
-  color: white;
+  color: var(--on-fill);
   font-weight: 600;
 }
 .cal-day.past {
@@ -1373,7 +1634,7 @@ a:hover {
   cursor: pointer;
 }
 .slots-day-label.active {
-  color: var(--navy);
+  color: var(--navy-ink);
 }
 .slots-day-empty {
   font-size: 0.85rem;
@@ -1416,11 +1677,11 @@ a:hover {
   font-size: 0.82rem;
   font-weight: 600;
   transition: all 0.15s;
-  background: white;
+  background: var(--surface);
 }
 .day-chip:has(input:checked) {
   background: var(--navy);
-  color: white;
+  color: var(--on-fill);
   border-color: var(--navy);
 }
 .day-chip input {
@@ -1435,7 +1696,7 @@ a:hover {
 }
 
 .meeting-header {
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
   padding: 24px 28px;
   margin-bottom: 20px;
@@ -1468,8 +1729,8 @@ a:hover {
   font-size: 0.85rem;
 }
 .finalized-banner {
-  background: #e8f5e9;
-  border: 1.5px solid #c8e6c9;
+  background: var(--ok-bg);
+  border: 1.5px solid var(--ok-line);
   border-radius: var(--radius);
   padding: 16px 20px;
   min-width: 260px;
@@ -1477,12 +1738,12 @@ a:hover {
 .finalized-time {
   font-size: 1rem;
   font-weight: 600;
-  color: #1b5e20;
+  color: var(--ok-ink-4);
   margin-bottom: 6px;
 }
 .finalized-note {
   font-size: 0.85rem;
-  color: #2e7d32;
+  color: var(--ok-ink);
   margin-bottom: 12px;
 }
 
@@ -1556,19 +1817,19 @@ a:hover {
 }
 
 .legend-swatch-level-1 {
-  background: #edfaed;
+  background: var(--legend-1);
 }
 
 .legend-swatch-level-2 {
-  background: #a5d6a7;
+  background: var(--legend-2);
 }
 
 .legend-swatch-level-3 {
-  background: #4caf50;
+  background: var(--legend-3);
 }
 
 .legend-swatch-level-4 {
-  background: #1b5e20;
+  background: var(--legend-4);
 }
 
 .slot-detail-panel {
@@ -1601,11 +1862,11 @@ a:hover {
 }
 
 .slot-detail-label-available {
-  color: #2e7d32;
+  color: var(--ok-ink);
 }
 
 .slot-detail-label-unavailable {
-  color: #c62828;
+  color: var(--err-ink);
 }
 
 .slot-detail-list {
@@ -1622,7 +1883,7 @@ a:hover {
 
 /* Toolbar */
 .grid-toolbar {
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
   padding: 14px 20px;
   margin-bottom: 16px;
@@ -1640,7 +1901,7 @@ a:hover {
   padding: 8px 16px;
   border-radius: 8px;
   border: 1.5px solid var(--border);
-  background: white;
+  background: var(--surface);
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
@@ -1649,7 +1910,7 @@ a:hover {
 }
 .view-tab.active {
   background: var(--navy);
-  color: white;
+  color: var(--on-fill);
   border-color: var(--navy);
 }
 .view-tab:hover:not(.active) {
@@ -1678,8 +1939,8 @@ a:hover {
 }
 
 .instructions {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: var(--info-bg);
+  color: var(--info-ink);
   padding: 10px 16px;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -1691,7 +1952,7 @@ a:hover {
 ──────────────────────────────────────────── */
 .grid-scroll-wrapper {
   overflow-x: auto;
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   margin-bottom: 20px;
@@ -1711,7 +1972,7 @@ a:hover {
 }
 .ag-col-header {
   background: var(--navy);
-  color: white;
+  color: var(--on-fill);
   text-align: center;
   padding: 10px 4px;
   font-size: 0.78rem;
@@ -1724,7 +1985,7 @@ a:hover {
 }
 .ag-col-header.is-finalized {
   background: var(--green4);
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px var(--surface);
 }
 
 /* Time label */
@@ -1775,7 +2036,7 @@ a:hover {
   content: "";
   position: absolute;
   inset: 1px;
-  border: 2px solid #1976d2;
+  border: 2px solid var(--blue);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -1785,7 +2046,7 @@ a:hover {
   z-index: 2;
 }
 .ag-cell.person-highlighted {
-  outline: 3px solid #ff9800;
+  outline: 3px solid var(--orange);
   outline-offset: -2px;
   z-index: 2;
 }
@@ -1798,7 +2059,7 @@ a:hover {
   left: 50%;
   transform: translateX(-50%);
   background: rgba(0, 0, 0, 0.75);
-  color: white;
+  color: var(--on-fill);
   padding: 3px 8px;
   border-radius: 4px;
   font-size: 0.72rem;
@@ -1811,8 +2072,8 @@ a:hover {
    FINALIZE PANEL
 ──────────────────────────────────────────── */
 .finalize-panel {
-  background: #fffde7;
-  border: 1.5px solid #ffe082;
+  background: var(--warn-bg-2);
+  border: 1.5px solid var(--warn-line);
   border-radius: var(--radius);
   padding: 24px 28px;
   margin-bottom: 20px;
@@ -1829,7 +2090,7 @@ a:hover {
    PARTICIPANTS PANEL
 ──────────────────────────────────────────── */
 .participants-panel {
-  background: white;
+  background: var(--surface);
   border-radius: var(--radius);
   padding: 20px 24px;
   box-shadow: var(--shadow);
@@ -1866,7 +2127,7 @@ a:hover {
   height: 36px;
   border-radius: 50%;
   background: var(--navy);
-  color: white;
+  color: var(--on-fill);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1961,8 +2222,8 @@ a:hover {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 99px;
-  background: #7c3aed;
-  color: white;
+  background: var(--violet);
+  color: var(--on-fill);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -1986,7 +2247,7 @@ a:hover {
 .stat-value {
   font-size: 2.2rem;
   font-weight: 800;
-  color: var(--primary, #1a73e8);
+  color: var(--primary);
 }
 .stat-label {
   font-size: 0.85rem;
@@ -2019,8 +2280,8 @@ a:hover {
   color: var(--text);
 }
 .admin-tab.active {
-  color: var(--primary, #1a73e8);
-  border-bottom-color: var(--primary, #1a73e8);
+  color: var(--primary);
+  border-bottom-color: var(--primary);
 }
 
 /* Admin table */
@@ -2035,7 +2296,7 @@ a:hover {
   font-size: 0.875rem;
 }
 .admin-table th {
-  background: #f8f9fa;
+  background: var(--surface-2);
   text-align: left;
   padding: 10px 14px;
   font-size: 0.8rem;
@@ -2053,7 +2314,7 @@ a:hover {
   border-bottom: none;
 }
 .admin-table tr:hover td {
-  background: #f9fafb;
+  background: var(--surface-3);
 }
 
 /* Event log levels */
@@ -2066,16 +2327,16 @@ a:hover {
   text-transform: uppercase;
 }
 .log-level-info {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: var(--info-bg);
+  color: var(--info-ink);
 }
 .log-level-warn {
-  background: #fff8e1;
-  color: #f57f17;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
 }
 .log-level-error {
-  background: #ffebee;
-  color: #b71c1c;
+  background: var(--err-bg);
+  color: var(--err-ink-2);
 }
 
 /* Tab panels */
@@ -2097,7 +2358,7 @@ a:hover {
   display: none;
 }
 .modal-card {
-  background: white;
+  background: var(--surface);
   border-radius: 14px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   padding: 28px;
