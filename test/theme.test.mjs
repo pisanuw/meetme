@@ -62,9 +62,12 @@ describe("the light and dark mode switch", () => {
     for (const [page, nav] of navs) {
       assert.equal(nav.match(/<hw-theme-toggle><\/hw-theme-toggle>/g)?.length, 1, page);
       const at = nav.indexOf("<hw-theme-toggle>");
-      assert.ok(nav.indexOf("nav-brand") < at, `${page}: before the brand`);
+      assert.ok(nav.indexOf("nav-brand") < at, `${page}: the switch should come after the brand`);
       const links = nav.indexOf('class="nav-links"');
-      assert.ok(links === -1 || at < links, `${page}: after the account links`);
+      assert.ok(
+        links === -1 || at < links,
+        `${page}: the switch should come before the account links`
+      );
     }
   });
 

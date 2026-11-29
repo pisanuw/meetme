@@ -60,4 +60,4 @@ Format: `YYYY-MM-DD [type] description` (max 200 chars). Types: decision, plan, 
 
 2026-11-20 [code] The privacy and support pages give support@hintwise.org; privacy@meetme.pisan.me could not receive mail (no MX) and support@pisan.me is on the old domain.
 
-2026-11-28 [code] HintWise's light and dark mode switch in every navbar (public/static/hw-theme.js and hw-theme-init.js, unchanged from claude-built-apps 1975ac1, sha256 pinned in test/theme.test.mjs); a dark palette for the whole app, the availability grid included; prints light; on phones under 480px the account links take a second row.
+2026-11-28 [code] Light and dark mode switch in every navbar (HintWise's hw-theme.js from claude-built-apps 1975ac1, pinned in test/theme.test.mjs); dark palette for the whole app; prints light.
